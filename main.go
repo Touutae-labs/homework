@@ -66,14 +66,10 @@ func writeDigit(builder *strings.Builder, digit, position, digitCount int) {
 	case position == 1 && digit == 2:
 		builder.WriteString(Yi)
 		builder.WriteString(positionsText[1])
-	// หลักสิบปรกติ
-	case position == 1:
-		builder.WriteString(digitsText[digit])
-		builder.WriteString(positionsText[1])
 	// เอ็ดในหลักหน่วยเมื่อมีตัวเลขมากกว่าหนึ่งหลัก เช่น 21 → ยี่สิบเอ็ด, 101 → หนึ่งร้อยเอ็ด
 	case position == 0 && digit == 1 && digitCount > 1:
 		builder.WriteString(Et)
-	// หน่วย, ร้อย, พัน, หมื่น, แสน => "", "ร้อย", "พัน", "หมื่น", "แสน"
+	// หน่วย, สิบ, ร้อย, พัน, หมื่น, แสน => "", "ร้อย", "พัน", "หมื่น", "แสน"
 	default:
 		builder.WriteString(digitsText[digit])
 		if position > 0 {
